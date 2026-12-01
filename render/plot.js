@@ -104,7 +104,6 @@ if (new Date().getMonth() == 11) {
 
     const snowflakes = [];
     const maxSnowflakes = 250;
-    let snowflakeCount = 0;
 
     function createSnowflake() {
         if (snowflakes.length >= maxSnowflakes) return;
@@ -112,19 +111,12 @@ if (new Date().getMonth() == 11) {
         const snowflake = document.createElement('div');
         snowflake.classList.add('snowflake');
 
-        // Every 1000th flake is a Santa 🎅
-        snowflakeCount++;
-        const isSanta = snowflakeCount % 1000 === 0;
-        snowflake.textContent = isSanta ? '🎅' : '❄';
-        snowflake.style.fontSize = isSanta
-            ? '512px'
-            : `${Math.random() * 10 + 10}px`;
-
+        snowflake.textContent = '❄';
+        snowflake.style.fontSize = `${Math.random() * 10 + 10}px`;
         snowflake.style.left = `${Math.random() * window.innerWidth}px`;
         snowflake.style.top = '-20px';
-        snowflake.style.opacity = isSanta ? 1 : Math.random();
-        snowflake.dataset.speed = isSanta ? 1 : (Math.random() * 2 + 0.5);
-        snowflake.dataset.isSanta = isSanta;
+        snowflake.style.opacity = Math.random();
+        snowflake.dataset.speed = (Math.random() * 2 + 0.5);
 
         document.body.appendChild(snowflake);
         snowflakes.push(snowflake);
