@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="3600" http-equiv="refresh"/>
+  <link href="../favicon.ico" rel="icon" type="image/x-icon"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="light dark" name="color-scheme"/>
+  <title>
+   DMSC Integration Testing
+  </title>
+  <link href="../style.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+ </head>
+ <body style="font-family: Tahoma, sans-serif; border:0; margin:0;">
+  <header>
+   <div class="logo" style="flex:0.3;">
+    <a href="index.html">
+     <img alt="Logo" height="80" src="../ess-logo.svg"/>
+    </a>
+   </div>
+   <div style="flex:0.7; text-align: center; color: white; background-color: #0094ca;">
+    <h1>
+     <b>
+      DMSC Integration Testing
+     </b>
+    </h1>
+   </div>
+   <div style="flex:0.3; text-align:right; color: white; background-color: #0094ca;">
+    <h3>
+     Last updated: December 05, 2026 09:27:01
+    </h3>
+   </div>
+  </header>
+  <main style="width: 100%;">
+   <h2>
+    Test: codeshelf|dream|run_notebooks_commissioning|instrument-view
+   </h2>
+   <div class="contentarea">
+   </div>
+   <div class="tab">
+    <input checked="" id="tab-1" name="tab-group-1" type="radio"/>
+    <label for="tab-1" style="color: var(--success-bg);">
+     2026-12-05 00:53:26 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22828/builds">
+      22828
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/144177" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-2" name="tab-group-1" type="radio"/>
+    <label for="tab-2" style="color: var(--failed-bg);">
+     2026-12-04 00:55:45 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22800/builds">
+      22800
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/143637" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+scn.instrument_view(dhist, dim='event_time_offset')
+------------------
+
+
+#x1B[31m---------------------------------------------------------------------------#x1B[39m
+#x1B[31mModuleNotFoundError#x1B[39m                       Traceback (most recent call last)
+#x1B[36mCell#x1B[39m#x1B[36m #x1B[39m#x1B[32mIn[4]#x1B[39m#x1B[32m, line 1#x1B[39m
+#x1B[32m----&gt; #x1B[39m#x1B[32m1#x1B[39m scn.instrument_view(dhist, dim=#x1B[33m'event_time_offset'#x1B[39m)
+
+#x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/scippneutron/instrument_view.py:91#x1B[39m, in #x1B[36minstrument_view#x1B[39m#x1B[34m(data, dim, pos, size, pixel_size, autoscale, operation, **kwargs)#x1B[39m
+#x1B[32m     56#x1B[39m #x1B[38;5;250m#x1B[39m#x1B[33;03m"""#x1B[39;00m
+#x1B[32m     57#x1B[39m #x1B[33;03mThree-dimensional visualization of an instrument (single data array or group#x1B[39;00m
+#x1B[32m     58#x1B[39m #x1B[33;03mcontaining multiple detector modules).#x1B[39;00m
+#x1B[32m   (...)#x1B[39m#x1B[32m     88#x1B[39m #x1B[33;03m    (see https://scipp.github.io/plopp/generated/plopp.scatter3d.html).#x1B[39;00m
+#x1B[32m     89#x1B[39m #x1B[33;03m"""#x1B[39;00m
+#x1B[32m     90#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mplopp#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m DimensionSlicer
+#x1B[32m---&gt; #x1B[39m#x1B[32m91#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mplopp#x1B[39;00m#x1B[34;01m.#x1B[39;00m#x1B[34;01mwidgets#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m ClippingManager, ToggleTool, VBar
+#x1B[32m     93#x1B[39m data = _to_data_array(data=data, dim=dim, pos=pos)
+#x1B[32m     95#x1B[39m #x1B[38;5;28;01mif#x1B[39;00m dim #x1B[38;5;129;01mis#x1B[39;00m #x1B[38;5;129;01mnot#x1B[39;00m #x1B[38;5;28;01mNone#x1B[39;00m:
+
+#x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/lazy_loader/__init__.py:107#x1B[39m, in #x1B[36mattach.&lt;locals&gt;.__getattr__#x1B[39m#x1B[34m(name)#x1B[39m
+#x1B[32m    105#x1B[39m #x1B[38;5;28;01melif#x1B[39;00m name #x1B[38;5;129;01min#x1B[39;00m attr_to_modules:
+#x1B[32m    106#x1B[39m     submod_path = #x1B[33mf#x1B[39m#x1B[33m"#x1B[39m#x1B[38;5;132;01m{#x1B[39;00mpackage_name#x1B[38;5;132;01m}#x1B[39;00m#x1B[33m.#x1B[39m#x1B[38;5;132;01m{#x1B[39;00mattr_to_modules[name]#x1B[38;5;132;01m}#x1B[39;00m#x1B[33m"#x1B[39m
+#x1B[32m--&gt; #x1B[39m#x1B[32m107#x1B[39m     submod = #x1B[30;43mimportlib#x1B[39;49m#x1B[30;43m.#x1B[39;49m#x1B[30;43mimport_module#x1B[39;49m#x1B[30;43m(#x1B[39;49m#x1B[30;43msubmod_path#x1B[39;49m#x1B[30;43m)#x1B[39;49m
+#x1B[32m    108#x1B[39m     attr = #x1B[38;5;28mgetattr#x1B[39m(submod, name)
+#x1B[32m    109#x1B[39m #x1B[38;5;28;01melse#x1B[39;00m:
+
+#x1B[36mFile #x1B[39m#x1B[32m/opt/miniforge/lib/python3.12/importlib/__init__.py:90#x1B[39m, in #x1B[36mimport_module#x1B[39m#x1B[34m(name, package)#x1B[39m
+#x1B[32m     88#x1B[39m             #x1B[38;5;28;01mbreak#x1B[39;00m
+#x1B[32m     89#x1B[39m         level += #x1B[32m1#x1B[39m
+#x1B[32m---&gt; #x1B[39m#x1B[32m90#x1B[39m #x1B[38;5;28;01mreturn#x1B[39;00m #x1B[30;43m_bootstrap#x1B[39;49m#x1B[30;43m.#x1B[39;49m#x1B[30;43m_gcd_import#x1B[39;49m#x1B[30;43m(#x1B[39;49m#x1B[30;43mname#x1B[39;49m#x1B[30;43m[#x1B[39;49m#x1B[30;43mlevel#x1B[39;49m#x1B[30;43m:#x1B[39;49m#x1B[30;43m]#x1B[39;49m#x1B[30;43m,#x1B[39;49m#x1B[30;43m #x1B[39;49m#x1B[30;43mpackage#x1B[39;49m#x1B[30;43m,#x1B[39;49m#x1B[30;43m #x1B[39;49m#x1B[30;43mlevel#x1B[39;49m#x1B[30;43m)#x1B[39;49m
+
+#x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/plopp/widgets/clip3d.py:11#x1B[39m
+#x1B[32m      9#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mipywidgets#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mipw#x1B[39;00m
+#x1B[32m     10#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mnumpy#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mnp#x1B[39;00m
+#x1B[32m---&gt; #x1B[39m#x1B[32m11#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mpythreejs#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mp3#x1B[39;00m
+#x1B[32m     12#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mscipp#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01msc#x1B[39;00m
+#x1B[32m     14#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01m.#x1B[39;00m#x1B[34;01m.#x1B[39;00m#x1B[34;01mcore#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m Node
+
+#x1B[31mModuleNotFoundError#x1B[39m: No module named 'pythreejs'
+
+.tox/codeshelf-dream/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1798/codeshelf/src/dream/notebooks/commissioning/instrument-view.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7fb63b09e980&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1798/test_run_notebooks__commission2')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-dream/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-dream/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-dream/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-dream/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7fb63acf2720&gt;
+cell = {'cell_type': 'code', 'execution_count': 4, 'id': '6', 'metadata': {'execution': {'iopub.status.busy': '2026-12-03T23:...otFoundError\x1b[39m: No module named 'pythreejs'"]}], 'source': "scn.instrument_view(dhist, dim='event_time_offset')"}
+cell_index = 6
+exec_reply = {'header': {'msg_id': '750a2c50-ca3b35f34ac2f370933ba02f_3751787_23', 'msg_type': 'execute_reply', 'username': 'userna...7_5', 'msg_type': 'execute_request', 'username': 'username', 'session': '093b52af-70c7b005cd3d7804617063ff', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           scn.instrument_view(dhist, dim='event_time_offset')
+E           ------------------
+E           
+E           
+E           #x1B[31m---------------------------------------------------------------------------#x1B[39m
+E           #x1B[31mModuleNotFoundError#x1B[39m                       Traceback (most recent call last)
+E           #x1B[36mCell#x1B[39m#x1B[36m #x1B[39m#x1B[32mIn[4]#x1B[39m#x1B[32m, line 1#x1B[39m
+E           #x1B[32m----&gt; #x1B[39m#x1B[32m1#x1B[39m scn.instrument_view(dhist, dim=#x1B[33m'event_time_offset'#x1B[39m)
+E           
+E           #x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/scippneutron/instrument_view.py:91#x1B[39m, in #x1B[36minstrument_view#x1B[39m#x1B[34m(data, dim, pos, size, pixel_size, autoscale, operation, **kwargs)#x1B[39m
+E           #x1B[32m     56#x1B[39m #x1B[38;5;250m#x1B[39m#x1B[33;03m"""#x1B[39;00m
+E           #x1B[32m     57#x1B[39m #x1B[33;03mThree-dimensional visualization of an instrument (single data array or group#x1B[39;00m
+E           #x1B[32m     58#x1B[39m #x1B[33;03mcontaining multiple detector modules).#x1B[39;00m
+E           #x1B[32m   (...)#x1B[39m#x1B[32m     88#x1B[39m #x1B[33;03m    (see https://scipp.github.io/plopp/generated/plopp.scatter3d.html).#x1B[39;00m
+E           #x1B[32m     89#x1B[39m #x1B[33;03m"""#x1B[39;00m
+E           #x1B[32m     90#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mplopp#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m DimensionSlicer
+E           #x1B[32m---&gt; #x1B[39m#x1B[32m91#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mplopp#x1B[39;00m#x1B[34;01m.#x1B[39;00m#x1B[34;01mwidgets#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m ClippingManager, ToggleTool, VBar
+E           #x1B[32m     93#x1B[39m data = _to_data_array(data=data, dim=dim, pos=pos)
+E           #x1B[32m     95#x1B[39m #x1B[38;5;28;01mif#x1B[39;00m dim #x1B[38;5;129;01mis#x1B[39;00m #x1B[38;5;129;01mnot#x1B[39;00m #x1B[38;5;28;01mNone#x1B[39;00m:
+E           
+E           #x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/lazy_loader/__init__.py:107#x1B[39m, in #x1B[36mattach.&lt;locals&gt;.__getattr__#x1B[39m#x1B[34m(name)#x1B[39m
+E           #x1B[32m    105#x1B[39m #x1B[38;5;28;01melif#x1B[39;00m name #x1B[38;5;129;01min#x1B[39;00m attr_to_modules:
+E           #x1B[32m    106#x1B[39m     submod_path = #x1B[33mf#x1B[39m#x1B[33m"#x1B[39m#x1B[38;5;132;01m{#x1B[39;00mpackage_name#x1B[38;5;132;01m}#x1B[39;00m#x1B[33m.#x1B[39m#x1B[38;5;132;01m{#x1B[39;00mattr_to_modules[name]#x1B[38;5;132;01m}#x1B[39;00m#x1B[33m"#x1B[39m
+E           #x1B[32m--&gt; #x1B[39m#x1B[32m107#x1B[39m     submod = #x1B[30;43mimportlib#x1B[39;49m#x1B[30;43m.#x1B[39;49m#x1B[30;43mimport_module#x1B[39;49m#x1B[30;43m(#x1B[39;49m#x1B[30;43msubmod_path#x1B[39;49m#x1B[30;43m)#x1B[39;49m
+E           #x1B[32m    108#x1B[39m     attr = #x1B[38;5;28mgetattr#x1B[39m(submod, name)
+E           #x1B[32m    109#x1B[39m #x1B[38;5;28;01melse#x1B[39;00m:
+E           
+E           #x1B[36mFile #x1B[39m#x1B[32m/opt/miniforge/lib/python3.12/importlib/__init__.py:90#x1B[39m, in #x1B[36mimport_module#x1B[39m#x1B[34m(name, package)#x1B[39m
+E           #x1B[32m     88#x1B[39m             #x1B[38;5;28;01mbreak#x1B[39;00m
+E           #x1B[32m     89#x1B[39m         level += #x1B[32m1#x1B[39m
+E           #x1B[32m---&gt; #x1B[39m#x1B[32m90#x1B[39m #x1B[38;5;28;01mreturn#x1B[39;00m #x1B[30;43m_bootstrap#x1B[39;49m#x1B[30;43m.#x1B[39;49m#x1B[30;43m_gcd_import#x1B[39;49m#x1B[30;43m(#x1B[39;49m#x1B[30;43mname#x1B[39;49m#x1B[30;43m[#x1B[39;49m#x1B[30;43mlevel#x1B[39;49m#x1B[30;43m:#x1B[39;49m#x1B[30;43m]#x1B[39;49m#x1B[30;43m,#x1B[39;49m#x1B[30;43m #x1B[39;49m#x1B[30;43mpackage#x1B[39;49m#x1B[30;43m,#x1B[39;49m#x1B[30;43m #x1B[39;49m#x1B[30;43mlevel#x1B[39;49m#x1B[30;43m)#x1B[39;49m
+E           
+E           #x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/plopp/widgets/clip3d.py:11#x1B[39m
+E           #x1B[32m      9#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mipywidgets#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mipw#x1B[39;00m
+E           #x1B[32m     10#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mnumpy#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mnp#x1B[39;00m
+E           #x1B[32m---&gt; #x1B[39m#x1B[32m11#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mpythreejs#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mp3#x1B[39;00m
+E           #x1B[32m     12#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mscipp#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01msc#x1B[39;00m
+E           #x1B[32m     14#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01m.#x1B[39;00m#x1B[34;01m.#x1B[39;00m#x1B[34;01mcore#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m Node
+E           
+E           #x1B[31mModuleNotFoundError#x1B[39m: No module named 'pythreejs'
+
+.tox/codeshelf-dream/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-3" name="tab-group-1" type="radio"/>
+    <label for="tab-3" style="color: var(--failed-bg);">
+     2026-12-03 00:51:59 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22784/builds">
+      22784
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/143536" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+scn.instrument_view(dhist, dim='event_time_offset')
+------------------
+
+
+#x1B[31m---------------------------------------------------------------------------#x1B[39m
+#x1B[31mModuleNotFoundError#x1B[39m                       Traceback (most recent call last)
+#x1B[36mCell#x1B[39m#x1B[36m #x1B[39m#x1B[32mIn[4]#x1B[39m#x1B[32m, line 1#x1B[39m
+#x1B[32m----&gt; #x1B[39m#x1B[32m1#x1B[39m scn.instrument_view(dhist, dim=#x1B[33m'event_time_offset'#x1B[39m)
+
+#x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/scippneutron/instrument_view.py:91#x1B[39m, in #x1B[36minstrument_view#x1B[39m#x1B[34m(data, dim, pos, size, pixel_size, autoscale, operation, **kwargs)#x1B[39m
+#x1B[32m     56#x1B[39m #x1B[38;5;250m#x1B[39m#x1B[33;03m"""#x1B[39;00m
+#x1B[32m     57#x1B[39m #x1B[33;03mThree-dimensional visualization of an instrument (single data array or group#x1B[39;00m
+#x1B[32m     58#x1B[39m #x1B[33;03mcontaining multiple detector modules).#x1B[39;00m
+#x1B[32m   (...)#x1B[39m#x1B[32m     88#x1B[39m #x1B[33;03m    (see https://scipp.github.io/plopp/generated/plopp.scatter3d.html).#x1B[39;00m
+#x1B[32m     89#x1B[39m #x1B[33;03m"""#x1B[39;00m
+#x1B[32m     90#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mplopp#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m DimensionSlicer
+#x1B[32m---&gt; #x1B[39m#x1B[32m91#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mplopp#x1B[39;00m#x1B[34;01m.#x1B[39;00m#x1B[34;01mwidgets#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m ClippingManager, ToggleTool, VBar
+#x1B[32m     93#x1B[39m data = _to_data_array(data=data, dim=dim, pos=pos)
+#x1B[32m     95#x1B[39m #x1B[38;5;28;01mif#x1B[39;00m dim #x1B[38;5;129;01mis#x1B[39;00m #x1B[38;5;129;01mnot#x1B[39;00m #x1B[38;5;28;01mNone#x1B[39;00m:
+
+#x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/lazy_loader/__init__.py:107#x1B[39m, in #x1B[36mattach.&lt;locals&gt;.__getattr__#x1B[39m#x1B[34m(name)#x1B[39m
+#x1B[32m    105#x1B[39m #x1B[38;5;28;01melif#x1B[39;00m name #x1B[38;5;129;01min#x1B[39;00m attr_to_modules:
+#x1B[32m    106#x1B[39m     submod_path = #x1B[33mf#x1B[39m#x1B[33m"#x1B[39m#x1B[38;5;132;01m{#x1B[39;00mpackage_name#x1B[38;5;132;01m}#x1B[39;00m#x1B[33m.#x1B[39m#x1B[38;5;132;01m{#x1B[39;00mattr_to_modules[name]#x1B[38;5;132;01m}#x1B[39;00m#x1B[33m"#x1B[39m
+#x1B[32m--&gt; #x1B[39m#x1B[32m107#x1B[39m     submod = #x1B[30;43mimportlib#x1B[39;49m#x1B[30;43m.#x1B[39;49m#x1B[30;43mimport_module#x1B[39;49m#x1B[30;43m(#x1B[39;49m#x1B[30;43msubmod_path#x1B[39;49m#x1B[30;43m)#x1B[39;49m
+#x1B[32m    108#x1B[39m     attr = #x1B[38;5;28mgetattr#x1B[39m(submod, name)
+#x1B[32m    109#x1B[39m #x1B[38;5;28;01melse#x1B[39;00m:
+
+#x1B[36mFile #x1B[39m#x1B[32m/opt/miniforge/lib/python3.12/importlib/__init__.py:90#x1B[39m, in #x1B[36mimport_module#x1B[39m#x1B[34m(name, package)#x1B[39m
+#x1B[32m     88#x1B[39m             #x1B[38;5;28;01mbreak#x1B[39;00m
+#x1B[32m     89#x1B[39m         level += #x1B[32m1#x1B[39m
+#x1B[32m---&gt; #x1B[39m#x1B[32m90#x1B[39m #x1B[38;5;28;01mreturn#x1B[39;00m #x1B[30;43m_bootstrap#x1B[39;49m#x1B[30;43m.#x1B[39;49m#x1B[30;43m_gcd_import#x1B[39;49m#x1B[30;43m(#x1B[39;49m#x1B[30;43mname#x1B[39;49m#x1B[30;43m[#x1B[39;49m#x1B[30;43mlevel#x1B[39;49m#x1B[30;43m:#x1B[39;49m#x1B[30;43m]#x1B[39;49m#x1B[30;43m,#x1B[39;49m#x1B[30;43m #x1B[39;49m#x1B[30;43mpackage#x1B[39;49m#x1B[30;43m,#x1B[39;49m#x1B[30;43m #x1B[39;49m#x1B[30;43mlevel#x1B[39;49m#x1B[30;43m)#x1B[39;49m
+
+#x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/plopp/widgets/clip3d.py:11#x1B[39m
+#x1B[32m      9#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mipywidgets#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mipw#x1B[39;00m
+#x1B[32m     10#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mnumpy#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mnp#x1B[39;00m
+#x1B[32m---&gt; #x1B[39m#x1B[32m11#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mpythreejs#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mp3#x1B[39;00m
+#x1B[32m     12#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mscipp#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01msc#x1B[39;00m
+#x1B[32m     14#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01m.#x1B[39;00m#x1B[34;01m.#x1B[39;00m#x1B[34;01mcore#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m Node
+
+#x1B[31mModuleNotFoundError#x1B[39m: No module named 'pythreejs'
+
+.tox/codeshelf-dream/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1786/codeshelf/src/dream/notebooks/commissioning/instrument-view.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7f2bc1f4a980&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1786/test_run_notebooks__commission2')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-dream/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-dream/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-dream/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-dream/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7f2bc1bade50&gt;
+cell = {'cell_type': 'code', 'execution_count': 4, 'id': '6', 'metadata': {'execution': {'iopub.status.busy': '2026-12-02T23:...otFoundError\x1b[39m: No module named 'pythreejs'"]}], 'source': "scn.instrument_view(dhist, dim='event_time_offset')"}
+cell_index = 6
+exec_reply = {'header': {'msg_id': '71327bad-bbc61deaeeec3dece1d7768a_3644282_23', 'msg_type': 'execute_reply', 'username': 'userna...6_5', 'msg_type': 'execute_request', 'username': 'username', 'session': 'a66daa1f-e980b3eb308c6b13a790af65', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           scn.instrument_view(dhist, dim='event_time_offset')
+E           ------------------
+E           
+E           
+E           #x1B[31m---------------------------------------------------------------------------#x1B[39m
+E           #x1B[31mModuleNotFoundError#x1B[39m                       Traceback (most recent call last)
+E           #x1B[36mCell#x1B[39m#x1B[36m #x1B[39m#x1B[32mIn[4]#x1B[39m#x1B[32m, line 1#x1B[39m
+E           #x1B[32m----&gt; #x1B[39m#x1B[32m1#x1B[39m scn.instrument_view(dhist, dim=#x1B[33m'event_time_offset'#x1B[39m)
+E           
+E           #x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/scippneutron/instrument_view.py:91#x1B[39m, in #x1B[36minstrument_view#x1B[39m#x1B[34m(data, dim, pos, size, pixel_size, autoscale, operation, **kwargs)#x1B[39m
+E           #x1B[32m     56#x1B[39m #x1B[38;5;250m#x1B[39m#x1B[33;03m"""#x1B[39;00m
+E           #x1B[32m     57#x1B[39m #x1B[33;03mThree-dimensional visualization of an instrument (single data array or group#x1B[39;00m
+E           #x1B[32m     58#x1B[39m #x1B[33;03mcontaining multiple detector modules).#x1B[39;00m
+E           #x1B[32m   (...)#x1B[39m#x1B[32m     88#x1B[39m #x1B[33;03m    (see https://scipp.github.io/plopp/generated/plopp.scatter3d.html).#x1B[39;00m
+E           #x1B[32m     89#x1B[39m #x1B[33;03m"""#x1B[39;00m
+E           #x1B[32m     90#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mplopp#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m DimensionSlicer
+E           #x1B[32m---&gt; #x1B[39m#x1B[32m91#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mplopp#x1B[39;00m#x1B[34;01m.#x1B[39;00m#x1B[34;01mwidgets#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m ClippingManager, ToggleTool, VBar
+E           #x1B[32m     93#x1B[39m data = _to_data_array(data=data, dim=dim, pos=pos)
+E           #x1B[32m     95#x1B[39m #x1B[38;5;28;01mif#x1B[39;00m dim #x1B[38;5;129;01mis#x1B[39;00m #x1B[38;5;129;01mnot#x1B[39;00m #x1B[38;5;28;01mNone#x1B[39;00m:
+E           
+E           #x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/lazy_loader/__init__.py:107#x1B[39m, in #x1B[36mattach.&lt;locals&gt;.__getattr__#x1B[39m#x1B[34m(name)#x1B[39m
+E           #x1B[32m    105#x1B[39m #x1B[38;5;28;01melif#x1B[39;00m name #x1B[38;5;129;01min#x1B[39;00m attr_to_modules:
+E           #x1B[32m    106#x1B[39m     submod_path = #x1B[33mf#x1B[39m#x1B[33m"#x1B[39m#x1B[38;5;132;01m{#x1B[39;00mpackage_name#x1B[38;5;132;01m}#x1B[39;00m#x1B[33m.#x1B[39m#x1B[38;5;132;01m{#x1B[39;00mattr_to_modules[name]#x1B[38;5;132;01m}#x1B[39;00m#x1B[33m"#x1B[39m
+E           #x1B[32m--&gt; #x1B[39m#x1B[32m107#x1B[39m     submod = #x1B[30;43mimportlib#x1B[39;49m#x1B[30;43m.#x1B[39;49m#x1B[30;43mimport_module#x1B[39;49m#x1B[30;43m(#x1B[39;49m#x1B[30;43msubmod_path#x1B[39;49m#x1B[30;43m)#x1B[39;49m
+E           #x1B[32m    108#x1B[39m     attr = #x1B[38;5;28mgetattr#x1B[39m(submod, name)
+E           #x1B[32m    109#x1B[39m #x1B[38;5;28;01melse#x1B[39;00m:
+E           
+E           #x1B[36mFile #x1B[39m#x1B[32m/opt/miniforge/lib/python3.12/importlib/__init__.py:90#x1B[39m, in #x1B[36mimport_module#x1B[39m#x1B[34m(name, package)#x1B[39m
+E           #x1B[32m     88#x1B[39m             #x1B[38;5;28;01mbreak#x1B[39;00m
+E           #x1B[32m     89#x1B[39m         level += #x1B[32m1#x1B[39m
+E           #x1B[32m---&gt; #x1B[39m#x1B[32m90#x1B[39m #x1B[38;5;28;01mreturn#x1B[39;00m #x1B[30;43m_bootstrap#x1B[39;49m#x1B[30;43m.#x1B[39;49m#x1B[30;43m_gcd_import#x1B[39;49m#x1B[30;43m(#x1B[39;49m#x1B[30;43mname#x1B[39;49m#x1B[30;43m[#x1B[39;49m#x1B[30;43mlevel#x1B[39;49m#x1B[30;43m:#x1B[39;49m#x1B[30;43m]#x1B[39;49m#x1B[30;43m,#x1B[39;49m#x1B[30;43m #x1B[39;49m#x1B[30;43mpackage#x1B[39;49m#x1B[30;43m,#x1B[39;49m#x1B[30;43m #x1B[39;49m#x1B[30;43mlevel#x1B[39;49m#x1B[30;43m)#x1B[39;49m
+E           
+E           #x1B[36mFile #x1B[39m#x1B[32m~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-dream/lib/python3.12/site-packages/plopp/widgets/clip3d.py:11#x1B[39m
+E           #x1B[32m      9#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mipywidgets#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mipw#x1B[39;00m
+E           #x1B[32m     10#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mnumpy#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mnp#x1B[39;00m
+E           #x1B[32m---&gt; #x1B[39m#x1B[32m11#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mpythreejs#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mp3#x1B[39;00m
+E           #x1B[32m     12#x1B[39m #x1B[38;5;28;01mimport#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01mscipp#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mas#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01msc#x1B[39;00m
+E           #x1B[32m     14#x1B[39m #x1B[38;5;28;01mfrom#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[34;01m.#x1B[39;00m#x1B[34;01m.#x1B[39;00m#x1B[34;01mcore#x1B[39;00m#x1B[38;5;250m #x1B[39m#x1B[38;5;28;01mimport#x1B[39;00m Node
+E           
+E           #x1B[31mModuleNotFoundError#x1B[39m: No module named 'pythreejs'
+
+.tox/codeshelf-dream/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+  </main>
+ </body>
+</html>
