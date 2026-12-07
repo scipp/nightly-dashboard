@@ -433,6 +433,14 @@ def _make_chart_container():
     return {key: [] for key in ("date", "success", "failed", "skipped")}
 
 
+def strip_escape_sequences(text: str | None) -> str | None:
+    """Strip ANSI escape sequences from a string.
+
+    This removes any `<ESC>1b[` sequences which GitLab outputs as `#x1B[`.
+    """
+    return text and re.sub(r"#x1B\[.*?m", "", text)
+
+
 @dataclass
 class Test:
     job_url: str
@@ -517,7 +525,7 @@ def main(build_type, npipelines):
                     status=test["status"],
                     suite_name=suite["name"],
                     test_name=test["name"],
-                    output=test["system_output"],
+                    output=strip_escape_sequences(test["system_output"]),
                     group=test_group,
                     classname=classname,
                 )
