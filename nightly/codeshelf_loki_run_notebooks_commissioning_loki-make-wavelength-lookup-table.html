@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="3600" http-equiv="refresh"/>
+  <link href="../favicon.ico" rel="icon" type="image/x-icon"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="light dark" name="color-scheme"/>
+  <title>
+   DMSC Integration Testing
+  </title>
+  <link href="../style.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+ </head>
+ <body style="font-family: Tahoma, sans-serif; border:0; margin:0;">
+  <header>
+   <div class="logo" style="flex:0.3;">
+    <a href="index.html">
+     <img alt="Logo" height="80" src="../ess-logo.svg"/>
+    </a>
+   </div>
+   <div style="flex:0.7; text-align: center; color: white; background-color: #0094ca;">
+    <h1>
+     <b>
+      DMSC Integration Testing
+     </b>
+    </h1>
+   </div>
+   <div style="flex:0.3; text-align:right; color: white; background-color: #0094ca;">
+    <h3>
+     Last updated: December 11, 2026 16:47:11
+    </h3>
+   </div>
+  </header>
+  <main style="width: 100%;">
+   <h2>
+    Test: codeshelf|loki|run_notebooks_commissioning|loki-make-wavelength-lookup-table
+   </h2>
+   <div class="contentarea">
+   </div>
+   <div class="tab">
+    <input checked="" id="tab-1" name="tab-group-1" type="radio"/>
+    <label for="tab-1" style="color: var(--success-bg);">
+     2026-12-11 00:53:58 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22913/builds">
+      22913
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/144975" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-2" name="tab-group-1" type="radio"/>
+    <label for="tab-2" style="color: var(--failed-bg);">
+     2026-12-10 00:51:53 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22889/builds">
+      22889
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/144799" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1920/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7f20c4ab7240&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1920/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7f20c4424320&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-12-09T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '6a28fc0e-78b740f6e29842256171e05e_467542_19', 'msg_type': 'execute_reply', 'username': 'usernam...1_4', 'msg_type': 'execute_request', 'username': 'username', 'session': '1c8eb442-3f88c9e273bd69913d13f1e0', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-3" name="tab-group-1" type="radio"/>
+    <label for="tab-3" style="color: var(--failed-bg);">
+     2026-12-09 00:53:12 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22856/builds">
+      22856
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/144514" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1887/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7f2afbe1b060&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1887/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7f2afbb182c0&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-12-08T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '3dacdc45-31c711bcfb1afb91084e5043_265572_19', 'msg_type': 'execute_reply', 'username': 'usernam...8_4', 'msg_type': 'execute_request', 'username': 'username', 'session': '5a101d11-c2de033618695ea479da03b2', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-4" name="tab-group-1" type="radio"/>
+    <label for="tab-4" style="color: var(--failed-bg);">
+     2026-12-08 00:47:51 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22838/builds">
+      22838
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/144392" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1877/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7f792faa3060&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1877/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7f792f434aa0&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-12-07T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '9dc42e93-9a1e620ff9927508d608ff0b_164513_19', 'msg_type': 'execute_reply', 'username': 'usernam...0_4', 'msg_type': 'execute_request', 'username': 'username', 'session': 'c058845c-9bf1662f5daf5f5506a96e93', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-5" name="tab-group-1" type="radio"/>
+    <label for="tab-5" style="color: var(--failed-bg);">
+     2026-12-07 00:52:28 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22830/builds">
+      22830
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/144284" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1865/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7fab7600eca0&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1865/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7fab746af140&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-12-06T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': 'c84dd891-2b23b2b9a66309892cebd3f0_61949_19', 'msg_type': 'execute_reply', 'username': 'username...5_4', 'msg_type': 'execute_request', 'username': 'username', 'session': 'e33cc61d-36332d7c31a32d730cddc88d', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-6" name="tab-group-1" type="radio"/>
+    <label for="tab-6" style="color: var(--failed-bg);">
+     2026-12-06 00:55:43 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22829/builds">
+      22829
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/144232" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1856/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7fbb1fca7060&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1856/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7fbb1f6e01d0&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-12-05T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': 'eab3827a-c28af789fa1b86c8019e0625_4158520_19', 'msg_type': 'execute_reply', 'username': 'userna...6_4', 'msg_type': 'execute_request', 'username': 'username', 'session': 'fa511c77-1713dcd614421dd0607f5ce3', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-7" name="tab-group-1" type="radio"/>
+    <label for="tab-7" style="color: var(--failed-bg);">
+     2026-12-05 00:53:26 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22828/builds">
+      22828
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/144180" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1846/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7f884b6a3060&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1846/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7f884b0072f0&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-12-04T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '4496f2c8-5169f004c116b3fa9f6ef72f_4060374_19', 'msg_type': 'execute_reply', 'username': 'userna...9_4', 'msg_type': 'execute_request', 'username': 'username', 'session': '90ebc3b4-c5630906df9d908787804938', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-8" name="tab-group-1" type="radio"/>
+    <label for="tab-8" style="color: var(--failed-bg);">
+     2026-12-04 00:55:45 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22800/builds">
+      22800
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/143640" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/8/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/8/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1792/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7f91a6566ca0&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1792/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7f91a4236bd0&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-12-03T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '1846dc52-cd6fc07f220cbe6ab15bf127_3743992_19', 'msg_type': 'execute_reply', 'username': 'userna...5_4', 'msg_type': 'execute_request', 'username': 'username', 'session': '928f2874-864deef00b0b79f7278cb53b', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/8/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/8/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           2. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           3. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           4. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           5. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+E           6. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXsource, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_source_pulse_pattern) &rarr; SourcePulsePattern[AnyRun] &rarr; (ess.reduce.unwrap.lut.pulse_period_from_source_pulse_pattern) &rarr; PulsePeriod[AnyRun] &rarr; (ess.reduce.unwrap.lut.guess_pulse_stride_from_choppers) &rarr; PulseStride[AnyRun] &rarr; (ess.reduce.unwrap.lut.close_non_synced_disk_choppers) &rarr; FrameCompatibleDiskChoppers[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-9" name="tab-group-1" type="radio"/>
+    <label for="tab-9" style="color: var(--success-bg);">
+     2026-12-03 00:51:59 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22784/builds">
+      22784
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/143539" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-10" name="tab-group-1" type="radio"/>
+    <label for="tab-10" style="color: var(--success-bg);">
+     2026-12-02 00:48:52 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22749/builds">
+      22749
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/143021" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-11" name="tab-group-1" type="radio"/>
+    <label for="tab-11" style="color: var(--success-bg);">
+     2026-12-01 00:50:21 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22670/builds">
+      22670
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/142609" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-12" name="tab-group-1" type="radio"/>
+    <label for="tab-12" style="color: var(--failed-bg);">
+     2026-11-30 00:47:30 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22648/builds">
+      22648
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/142372" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1626/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7fbfb8b22ca0&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1626/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7fbfb83c3980&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-11-29T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '683fbe2e-ea70a8c9c40b7372a5c42538_2656428_19', 'msg_type': 'execute_reply', 'username': 'userna...1_4', 'msg_type': 'execute_request', 'username': 'username', 'session': 'd0ad5f8a-354f0acc9822300bf89dd833', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-13" name="tab-group-1" type="radio"/>
+    <label for="tab-13" style="color: var(--failed-bg);">
+     2026-11-29 00:48:41 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22644/builds">
+      22644
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/142317" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1616/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7f61c26baca0&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1616/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7f61c23160f0&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-11-28T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '98e137ca-6ae2b7b1812c8d8d22dfd64b_2556283_19', 'msg_type': 'execute_reply', 'username': 'userna...7_4', 'msg_type': 'execute_request', 'username': 'username', 'session': '0b6507a5-cd8acd64a5d56d20e5008800', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-14" name="tab-group-1" type="radio"/>
+    <label for="tab-14" style="color: var(--failed-bg);">
+     2026-11-28 00:43:30 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22643/builds">
+      22643
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/142265" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1601/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7fc061882ca0&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1601/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7fc061042900&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-11-27T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '68813c72-37f8a335b95b30961b319bec_2454361_19', 'msg_type': 'execute_reply', 'username': 'userna...6_4', 'msg_type': 'execute_request', 'username': 'username', 'session': '4b7c1d9e-5292057c8d5c2a7bbf5bd405', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-15" name="tab-group-1" type="radio"/>
+    <label for="tab-15" style="color: var(--failed-bg);">
+     2026-11-27 00:50:28 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22622/builds">
+      22622
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/142046" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1590/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7f64c0f32ca0&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1590/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7f64c06fed50&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-11-26T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '8c301b9d-a1246e8b1f04a89f7a4bf430_2323350_19', 'msg_type': 'execute_reply', 'username': 'userna...3_4', 'msg_type': 'execute_request', 'username': 'username', 'session': '330caeea-acdb9f627f0ffee060b003a1', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-16" name="tab-group-1" type="radio"/>
+    <label for="tab-16" style="color: var(--failed-bg);">
+     2026-11-26 00:49:25 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22603/builds">
+      22603
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/141925" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1572/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7f68e0c8eca0&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1572/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7f68e08ea120&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-11-25T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '5b75e5e3-f6b7140d44a1c67feb6b95b1_2211565_19', 'msg_type': 'execute_reply', 'username': 'userna...5_4', 'msg_type': 'execute_request', 'username': 'username', 'session': '52a48c9a-bea0d9639f5431c7e05e4d0a', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-17" name="tab-group-1" type="radio"/>
+    <label for="tab-17" style="color: var(--failed-bg);">
+     2026-11-25 00:43:13 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22579/builds">
+      22579
+     </a>
+     ]: failed
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/141719" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary failed">nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+table.array
+------------------
+
+
+---------------------------------------------------------------------------
+UnsatisfiedRequirement                    Traceback (most recent call last)
+Cell In[3], line 1
+----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+      2 table.array
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+    170 def compute(
+    171     self,
+    172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+    173     reporter: Reporter | None = None,
+    174     **kwargs: Any,
+    175 ) -&gt; Any:
+    176     """
+    177     Compute result for the given keys.
+    178 
+   (...)    189         Keyword arguments passed to the ``.get()`` method.
+    190     """
+--&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+
+File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+    278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+    279     # Not raising `from e` because that includes noisy traceback of internals,
+    280     # which are not relevant to the user.
+--&gt; 281     raise type(e)(f'{info}\n\n') from None
+    282 return TaskGraph(
+    283     graph=graph,
+    284     targets=targets if multi else keys,  # type: ignore[arg-type]
+    285     scheduler=scheduler,
+    286 )
+
+UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     <details class="output-details">
+      <summary>
+       Full output
+      </summary>
+      <pre>notebook = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1556/codeshelf/src/loki/notebooks/commissioning/loki-make-wavelength-lookup-table.ipynb')
+run_codeshelf_notebook = &lt;function _run_codeshelf_notebook at 0x7fadbf16aca0&gt;
+tmp_path = PosixPath('/tmp/pytest-of-gitlab-runner/pytest-1556/test_run_notebooks__commission4')
+
+    def test_run_notebooks(
+        notebook: Path, run_codeshelf_notebook: Callable, tmp_path: Path
+    ):
+&gt;       run_codeshelf_notebook(notebook_path=notebook, run_path=tmp_path)
+
+tests/codeshelf/codeshelf_test.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/codeshelf/conftest.py:130: in _run_codeshelf_notebook
+    ep.preprocess(nb, {"metadata": {"path": run_path}})
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:103: in preprocess
+    self.preprocess_cell(cell, resources, index)
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbconvert/preprocessors/execute.py:124: in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/jupyter_core/utils/__init__.py:165: in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/miniforge/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:1062: in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;nbconvert.preprocessors.execute.ExecutePreprocessor object at 0x7fadbcfbf470&gt;
+cell = {'cell_type': 'code', 'execution_count': 3, 'id': '5', 'metadata': {'execution': {'iopub.status.busy': '2026-11-24T23:...e[AnyRun, NXdetector]\n\n"]}], 'source': 'table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])\ntable.array'}
+cell_index = 5
+exec_reply = {'header': {'msg_id': '54b9df86-e2690167f2c3758212631120_2050630_19', 'msg_type': 'execute_reply', 'username': 'userna...7_4', 'msg_type': 'execute_request', 'username': 'username', 'session': 'beb6a5bf-9e25bd475d82d31cbed20380', ...}, ...}
+
+    async def _check_raise_for_error(
+        self, cell: NotebookNode, cell_index: int, exec_reply: dict[str, t.Any] | None
+    ) -&gt; None:
+        if exec_reply is None:
+            return None
+    
+        exec_reply_content = exec_reply["content"]
+        if exec_reply_content["status"] != "error":
+            return None
+    
+        cell_allows_errors = (not self.force_raise_errors) and (
+            self.allow_errors
+            or exec_reply_content.get("ename") in self.allow_error_names
+            or "raises-exception" in cell.metadata.get("tags", [])
+        )
+        await run_hook(
+            self.on_cell_error, cell=cell, cell_index=cell_index, execute_reply=exec_reply
+        )
+        if not cell_allows_errors:
+&gt;           raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+E           nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+E           ------------------
+E           table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E           table.array
+E           ------------------
+E           
+E           
+E           ---------------------------------------------------------------------------
+E           UnsatisfiedRequirement                    Traceback (most recent call last)
+E           Cell In[3], line 1
+E           ----&gt; 1 table = wf.compute(unwrap.LookupTable[AnyRun, snx.NXdetector])
+E                 2 table.array
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:191, in Pipeline.compute(self, tp, reporter, **kwargs)
+E               170 def compute(
+E               171     self,
+E               172     tp: type | Iterable[type] | "UnionType",  # noqa: UP037 (needed by Sphinx)
+E               173     reporter: Reporter | None = None,
+E               174     **kwargs: Any,
+E               175 ) -&gt; Any:
+E               176     """
+E               177     Compute result for the given keys.
+E               178 
+E              (...)    189         Keyword arguments passed to the ``.get()`` method.
+E               190     """
+E           --&gt; 191     return self.get(tp, **kwargs).compute(reporter=reporter)
+E           
+E           File ~/builds/sr_srNBdt/0/dmsc-nightly/dmsc-nightly/.tox/codeshelf-loki/lib/python3.12/site-packages/sciline/pipeline.py:281, in Pipeline.get(self, keys, scheduler, handler, max_depth)
+E               278         info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+E               279     # Not raising `from e` because that includes noisy traceback of internals,
+E               280     # which are not relevant to the user.
+E           --&gt; 281     raise type(e)(f'{info}\n\n') from None
+E               282 return TaskGraph(
+E               283     graph=graph,
+E               284     targets=targets if multi else keys,  # type: ignore[arg-type]
+E               285     scheduler=scheduler,
+E               286 )
+E           
+E           UnsatisfiedRequirement: Missing input node 'Filename[AnyRun]'. Affects requested targets (via providers given in parentheses):
+E           1. Filename[AnyRun] &rarr; (ess.reduce.nexus.workflow.file_path_to_file_spec) &rarr; NeXusFileSpec[AnyRun] &rarr; (ess.reduce.nexus.workflow.unique_component_spec) &rarr; NeXusComponentLocationSpec[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.load_nexus_component) &rarr; NeXusComponent[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.get_transformation_chain) &rarr; NeXusTransformationChain[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.to_transformation) &rarr; NeXusTransformation[NXmoderator, AnyRun] &rarr; (ess.reduce.nexus.workflow.compute_neutron_source_position) &rarr; NeutronSourcePosition[AnyRun] &rarr; (ess.reduce.unwrap.lut.simulate_chopper_cascade_using_tof) &rarr; SimulationResults[AnyRun] &rarr; (ess.reduce.unwrap.lut.make_wavelength_lut_from_simulation) &rarr; LookupTable[AnyRun, NXdetector]
+
+.tox/codeshelf-loki/lib/python3.12/site-packages/nbclient/client.py:918: CellExecutionError</pre>
+     </details>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-18" name="tab-group-1" type="radio"/>
+    <label for="tab-18" style="color: var(--success-bg);">
+     2026-11-24 00:52:04 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22552/builds">
+      22552
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/141427" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-19" name="tab-group-1" type="radio"/>
+    <label for="tab-19" style="color: var(--success-bg);">
+     2026-11-23 00:50:47 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22528/builds">
+      22528
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/141298" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-20" name="tab-group-1" type="radio"/>
+    <label for="tab-20" style="color: var(--success-bg);">
+     2026-11-22 00:51:00 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22527/builds">
+      22527
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/141246" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-21" name="tab-group-1" type="radio"/>
+    <label for="tab-21" style="color: var(--success-bg);">
+     2026-11-21 00:51:20 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22526/builds">
+      22526
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/141194" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-22" name="tab-group-1" type="radio"/>
+    <label for="tab-22" style="color: var(--success-bg);">
+     2026-11-20 00:51:05 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22508/builds">
+      22508
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/141050" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-23" name="tab-group-1" type="radio"/>
+    <label for="tab-23" style="color: var(--success-bg);">
+     2026-11-19 00:46:44 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22484/builds">
+      22484
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/140928" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-24" name="tab-group-1" type="radio"/>
+    <label for="tab-24" style="color: var(--success-bg);">
+     2026-11-18 00:49:39 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22461/builds">
+      22461
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/140748" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-25" name="tab-group-1" type="radio"/>
+    <label for="tab-25" style="color: var(--success-bg);">
+     2026-11-17 00:49:32 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22443/builds">
+      22443
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/140608" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-26" name="tab-group-1" type="radio"/>
+    <label for="tab-26" style="color: var(--success-bg);">
+     2026-11-16 15:34:34 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22421/builds">
+      22421
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/140351" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-27" name="tab-group-1" type="radio"/>
+    <label for="tab-27" style="color: var(--success-bg);">
+     2026-11-15 00:49:40 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22418/builds">
+      22418
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/140297" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-28" name="tab-group-1" type="radio"/>
+    <label for="tab-28" style="color: var(--success-bg);">
+     2026-11-14 00:48:18 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22408/builds">
+      22408
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/140236" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-29" name="tab-group-1" type="radio"/>
+    <label for="tab-29" style="color: var(--success-bg);">
+     2026-11-13 00:49:33 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22376/builds">
+      22376
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/140041" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-30" name="tab-group-1" type="radio"/>
+    <label for="tab-30" style="color: var(--success-bg);">
+     2026-11-12 00:48:39 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22340/builds">
+      22340
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/139880" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-31" name="tab-group-1" type="radio"/>
+    <label for="tab-31" style="color: var(--success-bg);">
+     2026-11-11 00:49:07 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22297/builds">
+      22297
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/139460" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-32" name="tab-group-1" type="radio"/>
+    <label for="tab-32" style="color: var(--success-bg);">
+     2026-11-10 00:43:28 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22265/builds">
+      22265
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/139245" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-33" name="tab-group-1" type="radio"/>
+    <label for="tab-33" style="color: var(--success-bg);">
+     2026-11-09 00:48:28 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22234/builds">
+      22234
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/139061" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-34" name="tab-group-1" type="radio"/>
+    <label for="tab-34" style="color: var(--success-bg);">
+     2026-11-08 00:49:17 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22229/builds">
+      22229
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/139004" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-35" name="tab-group-1" type="radio"/>
+    <label for="tab-35" style="color: var(--success-bg);">
+     2026-11-07 00:49:13 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22226/builds">
+      22226
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/138950" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-36" name="tab-group-1" type="radio"/>
+    <label for="tab-36" style="color: var(--success-bg);">
+     2026-11-06 11:36:29 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22177/builds">
+      22177
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/138684" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-37" name="tab-group-1" type="radio"/>
+    <label for="tab-37" style="color: var(--success-bg);">
+     2026-11-05 00:43:59 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22136/builds">
+      22136
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/138505" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+   <div class="tab">
+    <input id="tab-38" name="tab-group-1" type="radio"/>
+    <label for="tab-38" style="color: var(--success-bg);">
+     2026-11-04 00:46:17 [
+     <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/22123/builds">
+      22123
+     </a>
+     ]: success
+    </label>
+    <div class="content">
+     <p style="color: #8ADEFF;">
+      <b>
+       <u>
+        <a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/jobs/138409" style="color: #8ADEFF;">
+         View job log here
+        </a>
+       </u>
+      </b>
+     </p>
+     <hr/>
+     <pre class="output-summary success">Test passed, nothing to report</pre>
+    </div>
+   </div>
+  </main>
+ </body>
+</html>
