@@ -1,6 +1,5 @@
 import argparse
 import hashlib
-import html
 import json
 import logging
 import os
@@ -13,7 +12,6 @@ from urllib.parse import quote
 
 import pytz
 import requests
-from bs4 import BeautifulSoup
 
 # Configure logging
 logging.basicConfig(
@@ -94,9 +92,10 @@ def get_api_json(url):
     return data
 
 
-def get_pipelines(project_id, build_type, n):
-    source_spec = "source=schedule&" if build_type == "nightly" else ""
-    url = f"{GITLAB_API_URL}/projects/{project_id}/pipelines?{source_spec}per_page={n}"
+def get_pipelines(project_id, n):
+    url = (
+        f"{GITLAB_API_URL}/projects/{project_id}/pipelines?source=schedule&per_page={n}"
+    )
     logging.info(f"Fetching pipelines from URL: {url}")
     pipelines = get_api_json(url)
     # Get the last n pipeline ids
@@ -127,12 +126,6 @@ def get_job_list(project_id, pipeline_id):
 
 def load_template(name):
     return Path(__file__).resolve().parent.joinpath("templates", name).read_text()
-
-
-def prettify_html(html_string):
-    """Prettify HTML string using BeautifulSoup."""
-    soup = BeautifulSoup(html_string, "html.parser")
-    return soup.prettify(formatter="html")
 
 
 def is_error_line(line):
@@ -184,249 +177,165 @@ def split_pytest_output(text):
     return summary, text
 
 
-def test_html(test_history, test_name, last_updated):
-    out_html = load_template("test.html")
-
-    colors = {
-        "success": "var(--success-bg)",
-        "success-new": "var(--success-new-bg)",
-        "failed": "var(--failed-bg)",
-        "failed-new": "var(--failed-new-bg)",
-        "skipped": "var(--skipped-bg)",
-        "error": "var(--failed-bg)",
-    }
-    no_output_lines = {
-        "success": "Test passed, nothing to report",
-        "success-new": "Test passed, nothing to report",
-        "skipped": "Test skipped, nothing was run",
-        "failed": "Test failed but produced no output, see the job log",
-        "failed-new": "Test failed but produced no output, see the job log",
-        "error": "Test error without output, see the job log",
-    }
-
-    test_results = ""
-    for i, (date, url, status, report, pid) in enumerate(
-        zip(
-            test_history["date"],
-            test_history["job_url"],
-            test_history["status"],
-            test_history["report"],
-            test_history["pipeline_id"],
-        )
-    ):
-        test_results += f"""<div class="tab">
-    <input type="radio" id="tab-{i + 1}" name="tab-group-1"{" checked" if i == 0 else ""}>
-    <label  style="color: {colors[status]};" for="tab-{i + 1}">{date} [<a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/{pid}/builds">{pid}</a>]: {status}</label>
-    <div class="content">
-"""
-        if url is not None:
-            test_results += f"""
-        <p style="color: #8ADEFF;"><b><u><a href="{url}" style="color: #8ADEFF;">View job log here</a></u></b></p>
-        <hr>
-"""
-        # Tests without output get a one-line placeholder that matches their status
-        if not report:
-            summary, details = no_output_lines.get(status, "No output"), ""
-        else:
-            summary, details = split_pytest_output(report)
-        test_results += f"""
-        <pre class="output-summary {status}">{html.escape(summary)}</pre>
-"""
-        if details:
-            test_results += f"""
-        <details class="output-details">
-            <summary>Full output</summary>
-            <pre>{html.escape(details)}</pre>
-        </details>
-"""
-        test_results += """
-    </div>
-</div>
-"""
-
-    return out_html.format(
-        last_updated=last_updated,
-        test_results=test_results,
-        test_name=test_name,
-    )
+# Number of recent runs inspected to flag tests that just started failing / were fixed.
+RECENT_RUNS = 7
+# Longest summary / full output (in characters) embedded per failing test and run;
+# the complete output stays available in the job log.
+MAX_SUMMARY_CHARS = 1_500
+MAX_OUTPUT_CHARS = 3_000
+STATUS_CODES = {"success": "p", "failed": "f", "error": "f", "skipped": "s"}
 
 
-def main_html(
-    test_map, global_chart, groups_chart, instruments_chart, build_type, last_updated
+def _classify(codes):
+    """Current state of a test from its per-run status codes (newest first).
+
+    Codes are ``p`` (passed), ``f`` (failed), ``s`` (skipped) or ``-`` (not run).
+    The state is one of ``pass``, ``fixed`` (passes now, failed recently),
+    ``fail``, ``newfail`` (fails now, passed recently or never seen before),
+    ``skip`` or ``missing``.
+    """
+    latest = codes[0]
+    prior = [c for c in codes[1:RECENT_RUNS] if c != "-"]
+    if latest == "f":
+        return "newfail" if (not prior or "p" in prior) else "fail"
+    if latest == "p":
+        return "fixed" if "f" in prior else "pass"
+    return "skip" if latest == "s" else "missing"
+
+
+def build_dashboard_data(
+    pipelines, tests_history, all_tests, charts, overview, last_updated, project_url
 ):
-    out_html = load_template("main.html")
+    """Collect everything the new dashboard page needs into one JSON-able dict."""
+    pipeline_ids = list(pipelines)
+    run_index = {pid: i for i, pid in enumerate(pipeline_ids)}
+    runs = [
+        {
+            "id": pid,
+            "date": pipelines[pid]["updated_at"],
+            "url": f"{project_url}/pipelines/{pid}",
+        }
+        for pid in pipeline_ids
+    ]
 
-    tests_table = '<thead><tr class="tests-table-header"><th>Test Name</th>'
-
-    instruments = sorted(set(INSTRUMENTS) - {"none"})
-    for instr in instruments:
-        tests_table += f"<th>{instr}</th>"
-    tests_table += f'</tr></thead><tbody><tr><td colspan="{len(INSTRUMENTS)}" class="row-gap">&nbsp;</td></tr>'
-    for i, group in enumerate(GROUPS):
-        tests_table += f'<tr><td colspan="{len(INSTRUMENTS)}" class="group-header"><b>{group}</b></td>'
-        tests_table += "</tr>"
-        for test_name, instr_map in sorted(test_map[group].items()):
-            instr_map = {
-                instr: sorted(tests, key=lambda t: t[0])
-                for instr, tests in instr_map.items()
+    # Job URLs are shared by all the tests of a suite, so they are stored once.
+    job_urls = {}
+    tests = []
+    for name, history in tests_history.items():
+        meta = all_tests[name][0]
+        codes = ["-"] * len(runs)
+        jobs = [-1] * len(runs)
+        errors = {}
+        for k, pid in enumerate(history["pipeline_id"]):
+            i = run_index[pid]
+            codes[i] = STATUS_CODES.get(history["status"][k], "f")
+            if history["job_url"][k] is not None:
+                jobs[i] = job_urls.setdefault(history["job_url"][k], len(job_urls))
+            if codes[i] == "f":
+                output = history["report"][k]
+                if output:
+                    summary, details = split_pytest_output(output)
+                    if len(summary) > MAX_SUMMARY_CHARS:
+                        summary = summary[:MAX_SUMMARY_CHARS] + "\n[... truncated ...]"
+                    if len(details) > MAX_OUTPUT_CHARS:
+                        details = "[... truncated ...]\n" + details[-MAX_OUTPUT_CHARS:]
+                    errors[i] = [summary, "" if details == summary else details]
+                else:
+                    errors[i] = ["", ""]
+        tests.append(
+            {
+                "id": name.replace("|", "_"),
+                "group": meta.group,
+                "instrument": meta.instrument,
+                "name": meta.name_root.replace(f"{meta.instrument}_", "").replace(
+                    "_", " "
+                ),
+                "sub": meta.subtest,
+                "test": meta.test_name,
+                "history": "".join(codes),
+                "state": _classify(codes),
+                "jobs": jobs,
+                "errors": errors,
             }
-            # Find max number of tests
-            max_tests = 0
-            for ins in INSTRUMENTS:
-                if ins in instr_map:
-                    max_tests = max(max_tests, len(instr_map[ins]))
-            tests_table += (
-                f'<tr><td rowspan="{max_tests}">{test_name.replace("_", " ")}</td>'
-            )
-            if "none" in instr_map:
-                for i in range(max_tests):
-                    if i > 0:
-                        tests_table += "<tr>"
-                    if i >= len(instr_map["none"]):
-                        tests_table += f'<td colspan="{len(INSTRUMENTS)}"></td></tr>'
-                    else:
-                        text, status, url, summary = instr_map["none"][i]
-                        tooltip = (
-                            f' title="{html.escape(summary, quote=True)}"'
-                            if summary
-                            else ""
-                        )
-                        if len(text) > 16:
-                            text = text[:16] + "..."
-                        if not text:
-                            text = "&nbsp;"
-                        tests_table += (
-                            f'<td colspan="{len(INSTRUMENTS)}" class="{status}"{tooltip}>'
-                            f'<a href="{url}" style="text-decoration:none;display: block; width: 100%; height: 100%;">{text}</a></td></tr>'
-                        )
-            else:
-                for i in range(max_tests):
-                    if i > 0:
-                        tests_table += "<tr>"
-                    for ins in instruments:
-                        if ins not in instr_map:
-                            tests_table += "<td></td>"
-                        else:
-                            if i >= len(instr_map[ins]):
-                                tests_table += "<td></td>"
-                            else:
-                                text, status, url, summary = instr_map[ins][i]
-                                tooltip = (
-                                    f' title="{html.escape(summary, quote=True)}"'
-                                    if summary
-                                    else ""
-                                )
-                                if len(text) > 16:
-                                    text = text[:16] + "..."
-                                if not text:
-                                    text = "&nbsp;"
-                                tests_table += (
-                                    f'<td class="{status}"{tooltip}>'
-                                    f'<a href="{url}">{text}</a></td>'
-                                )
-                    tests_table += "</tr>"
-        tests_table += (
-            f'<tr><td colspan="{len(INSTRUMENTS)}" class="row-gap">&nbsp;</td></tr>' * 2
         )
-    tests_table += "</tbody>"
-
-    # Add plotly chart with test history
-    plotly_script = f"historyChart({global_chart['date']}, {global_chart['failed']}, {global_chart['skipped']}, {global_chart['success']});"
-
-    plotly_script += "var data_groups = [\n"
-    for group, data in groups_chart.items():
-        plotly_script += f"""
-    {{
-        x: {data["date"]},
-        y: {data["percentage"]},
-        type: 'scatter',
-        mode: 'lines+markers',
-        name: '{group}',
-    }},
-"""
-    plotly_script += "];\n"
-    plotly_script += "groupsChart(data_groups);"
-
-    plotly_script += "var data_instruments = [\n"
-    for instr, data in instruments_chart.items():
-        plotly_script += f"""
-    {{
-        x: {data["date"]},
-        y: {data["percentage"]},
-        type: 'scatter',
-        mode: 'lines+markers',
-        name: '{instr}',
-    }},
-"""
-    plotly_script += "];\n"
-    plotly_script += "instrumentsChart(data_instruments);"
-
-    return out_html.format(
-        last_updated=last_updated,
-        tests_table=tests_table,
-        plotly_script=plotly_script,
-        build_type=build_type,
-        other_type="latest" if build_type == "nightly" else "nightly",
+    tests.sort(
+        key=lambda t: (GROUPS.index(t["group"]), t["name"], t["instrument"], t["sub"])
     )
 
+    def chart(c):
+        return {k: v for k, v in c.items()}
 
-def _get_overview_status(tests_history, key) -> str:
-    history_length = 10
-    found_at_least_one_test = False
-    history = [None] * history_length  # Look at the last 10 tests for this key
-    for name in tests_history.keys():
-        if key in name:
-            for i in range(min(history_length, len(tests_history[name]["status"]))):
-                if history[i] is None:
-                    history[i] = True
-                history[i] = history[i] and (
-                    tests_history[name]["status"][i] == "success"
-                )
-                if tests_history[name]["status"][i] != "skipped":
-                    found_at_least_one_test = True
-    if found_at_least_one_test:
-        status_class = "success" if history[0] else "failed"
-        message = ""
-        for i in range(history_length):
-            if history[i] is None:
-                break
-            message += "✅" if history[i] else "❌"
-        return f"<td class='{status_class} hover-cell'><span class='message'>{message}</span></td>"
-    else:
-        return "<td class='notimplemented hover-cell'><span class='message'>Not implemented</span></td>"
-
-
-def overview_html(tests_history, last_updated):
-    out_html = load_template("overview.html")
-
-    processing_steps = {
-        "NeXus written": "ingestor|{instr}|file_found_is_not_old|manual",
-        "Scicat ingested": "ingestor|{instr}|file_found_by_scicat_is_consistent_with_manual|",
-        "NeXus file read": "{instr}_read_detector_everything",
-        "Data reduced": "{instr}|can_compute_wavelength",
-        "Reduced file read": "{instr}|read_reduced_data",
-        "Analysis performed": "{instr}|analyze_reduced_data",
+    return {
+        "lastUpdated": last_updated,
+        "groups": GROUPS,
+        "instruments": sorted(set(INSTRUMENTS) - {"none"}),
+        "recentRuns": RECENT_RUNS,
+        "runs": runs,
+        "jobUrls": list(job_urls),
+        "tests": tests,
+        "overview": overview,
+        "charts": {
+            "global": chart(charts["global"]),
+            "groups": {k: chart(v) for k, v in charts["groups"].items()},
+            "instruments": {k: chart(v) for k, v in charts["instruments"].items()},
+        },
     }
 
-    overview_table = (
-        '<thead><tr class="overview-table-header"><th>Instrument &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th>'
-        + "</th><th></th><th>".join(processing_steps)
-        + "</th></tr></thead><tbody>"
-    )
 
-    for instr in ALL_INSTRUMENTS:
-        overview_table += f"<tr><td>{instr.capitalize()}</td>"
+def dashboard_html(data):
+    """Render the new single-page dashboard with the data embedded as JSON."""
+    # Escape "</" so test output can never close the surrounding <script> tag.
+    payload = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
+    return load_template("dashboard.html").replace("__DATA__", payload)
 
-        for step_name, key in processing_steps.items():
-            overview_table += _get_overview_status(
-                tests_history, key.format(instr=instr)
-            )
-            if "Analysis" not in step_name:
-                overview_table += "<td>></td>"
 
-    overview_table += "</tbody>"
+OVERVIEW_STEPS = {
+    "NeXus written": "ingestor|{instr}|file_found_is_not_old|manual",
+    "Scicat ingested": "ingestor|{instr}|file_found_by_scicat_is_consistent_with_manual|",
+    "NeXus file read": "{instr}_read_detector_everything",
+    "Data reduced": "{instr}|can_compute_wavelength",
+    "Reduced file read": "{instr}|read_reduced_data",
+    "Analysis performed": "{instr}|analyze_reduced_data",
+}
 
-    return out_html.format(last_updated=last_updated, overview_table=overview_table)
+
+def _overview_cell(tests_history, key, history_length=10):
+    """Status of one processing step: all matching tests passing, per run.
+
+    Returns the per-run codes (newest first, ``p`` or ``f``) of the last
+    ``history_length`` runs, or None if no matching test was ever run
+    (the step is not implemented for that instrument).
+    """
+    passed = [None] * history_length
+    found_at_least_one_test = False
+    for name, history in tests_history.items():
+        if key not in name:
+            continue
+        for i in range(min(history_length, len(history["status"]))):
+            ok = history["status"][i] == "success"
+            passed[i] = ok if passed[i] is None else passed[i] and ok
+            if history["status"][i] != "skipped":
+                found_at_least_one_test = True
+    if not found_at_least_one_test:
+        return None
+    return "".join("p" if ok else "f" for ok in passed if ok is not None)
+
+
+def build_overview(tests_history):
+    """Processing chain (write, ingest, read, reduce, analyse) per instrument."""
+    return {
+        "steps": list(OVERVIEW_STEPS),
+        "instruments": [
+            {
+                "name": instr,
+                "cells": [
+                    _overview_cell(tests_history, key.format(instr=instr))
+                    for key in OVERVIEW_STEPS.values()
+                ],
+            }
+            for instr in ALL_INSTRUMENTS
+        ],
+    }
 
 
 def _make_chart_container():
@@ -456,16 +365,13 @@ class Test:
     instrument: str = "none"
 
 
-def main(build_type, npipelines):
+def main(npipelines):
     now = datetime.now(UTC)
     last_updated = now.astimezone(tz=TIMEZONE).strftime("%B %d, %Y %H:%M:%S")
 
-    pipelines = get_pipelines(
-        DMSC_NIGHTLY_PROJECT_ID, build_type=build_type, n=npipelines
-    )
+    pipelines = get_pipelines(DMSC_NIGHTLY_PROJECT_ID, n=npipelines)
 
-    folder = Path("render") / build_type
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = Path("render")
 
     global_chart = _make_chart_container()
     groups_chart = {group: _make_chart_container() for group in GROUPS}
@@ -584,58 +490,6 @@ def main(build_type, npipelines):
                 tests_history[unique_name]["url"].append(test_obj.job_url)
                 tests_history[unique_name]["report"].append(test_obj.output)
 
-    for name, test in tests_history.items():
-        content = prettify_html(
-            test_html(test_history=test, test_name=name, last_updated=last_updated)
-        )
-
-        filename = folder / f"{name.replace('|', '_')}.html"
-        with open(filename, mode="w", encoding="utf-8") as message:
-            message.write(content)
-            logging.info(f"... wrote {filename}")
-
-    recent_days = 7
-
-    # Look at the test history: if the test has recently started failing, change status to 'failed-new'.
-    for name, history in tests_history.items():
-        if history["status"][0] == "failed":
-            if len(history["status"]) >= recent_days and (
-                not all(
-                    status == "failed" for status in history["status"][:recent_days]
-                )
-            ):
-                all_tests[name][0].status = "failed-new"
-
-    # If the test has recently started succeeding, change status to 'success-new'.
-    for name, history in tests_history.items():
-        if history["status"][0] == "success":
-            if not all(
-                status == "success" for status in history["status"][:recent_days]
-            ):
-                all_tests[name][0].status = "success-new"
-
-    table_map = {group: {} for group in GROUPS}
-    for name, history in all_tests.items():
-        test = history[0]  # Use the first test as representative
-        if test.group not in table_map:
-            table_map[test.group] = {}
-        name_root = test.name_root.replace(f"{test.instrument}_", "")
-        if name_root not in table_map[test.group]:
-            table_map[test.group][name_root] = {}
-        if test.instrument not in table_map[test.group][name_root]:
-            table_map[test.group][name_root][test.instrument] = []
-        filename = f"{name.replace('|', '_')}.html"
-        summary = ""
-        if test.status in {"failed", "failed-new", "error"}:
-            summary = (
-                split_pytest_output(test.output)[0]
-                if test.output
-                else "No output, see the job log"
-            )
-        table_map[test.group][name_root][test.instrument].append(
-            (test.subtest, test.status, filename, summary)
-        )
-
     # Compute percentage of success for each group
     for data in groups_chart.values():
         perc = []
@@ -652,40 +506,31 @@ def main(build_type, npipelines):
             perc.append((data["success"][i] / total * 100) if total > 0 else 0.0)
         data["percentage"] = perc
 
-    content = prettify_html(
-        main_html(
-            table_map,
-            global_chart=global_chart,
-            groups_chart=groups_chart,
-            instruments_chart=instruments_chart,
-            build_type=build_type,
-            last_updated=last_updated,
-        )
+    data = build_dashboard_data(
+        pipelines,
+        tests_history,
+        all_tests,
+        charts={
+            "global": global_chart,
+            "groups": groups_chart,
+            "instruments": instruments_chart,
+        },
+        overview=build_overview(tests_history),
+        last_updated=last_updated,
+        project_url="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-",
     )
+    content = dashboard_html(data)
 
     filename = folder / "index.html"
     with open(filename, mode="w", encoding="utf-8") as message:
         message.write(content)
         logging.info(f"... wrote {filename}")
 
-    # Write overview page
-    if build_type == "nightly":
-        content = prettify_html(overview_html(tests_history, last_updated=last_updated))
-        filename = Path("render") / "overview.html"
-        with open(filename, mode="w", encoding="utf-8") as message:
-            message.write(content)
-            logging.info(f"... wrote {filename}")
-
     return
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Render the DMSC Nightly dashboard.")
-    parser.add_argument(
-        "build_type",
-        choices=["nightly", "latest"],
-        help="Type of dashboard to render: nightly or latest.",
-    )
     parser.add_argument(
         "-n",
         "--number",
@@ -701,4 +546,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     CACHE_DIR = Path(args.cache) if args.cache else None
 
-    main(build_type=args.build_type, npipelines=args.number)
+    main(npipelines=args.number)
