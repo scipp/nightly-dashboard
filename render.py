@@ -275,7 +275,7 @@ def _classify(codes):
 
 
 def build_dashboard_data(
-    pipelines, tests_history, all_tests, charts, last_updated, project_url
+    pipelines, tests_history, all_tests, charts, overview, last_updated, project_url
 ):
     """Collect everything the new dashboard page needs into one JSON-able dict."""
     pipeline_ids = list(pipelines)
@@ -344,6 +344,7 @@ def build_dashboard_data(
         "runs": runs,
         "jobUrls": list(job_urls),
         "tests": tests,
+        "overview": overview,
         "charts": {
             "global": chart(charts["global"]),
             "groups": {k: chart(v) for k, v in charts["groups"].items()},
@@ -359,63 +360,53 @@ def dashboard_html(data):
     return load_template("dashboard.html").replace("__DATA__", payload)
 
 
-def _get_overview_status(tests_history, key) -> str:
-    history_length = 10
+OVERVIEW_STEPS = {
+    "NeXus written": "ingestor|{instr}|file_found_is_not_old|manual",
+    "Scicat ingested": "ingestor|{instr}|file_found_by_scicat_is_consistent_with_manual|",
+    "NeXus file read": "{instr}_read_detector_everything",
+    "Data reduced": "{instr}|can_compute_wavelength",
+    "Reduced file read": "{instr}|read_reduced_data",
+    "Analysis performed": "{instr}|analyze_reduced_data",
+}
+
+
+def _overview_cell(tests_history, key, history_length=10):
+    """Status of one processing step: all matching tests passing, per run.
+
+    Returns the per-run codes (newest first, ``p`` or ``f``) of the last
+    ``history_length`` runs, or None if no matching test was ever run
+    (the step is not implemented for that instrument).
+    """
+    passed = [None] * history_length
     found_at_least_one_test = False
-    history = [None] * history_length  # Look at the last 10 tests for this key
-    for name in tests_history.keys():
-        if key in name:
-            for i in range(min(history_length, len(tests_history[name]["status"]))):
-                if history[i] is None:
-                    history[i] = True
-                history[i] = history[i] and (
-                    tests_history[name]["status"][i] == "success"
-                )
-                if tests_history[name]["status"][i] != "skipped":
-                    found_at_least_one_test = True
-    if found_at_least_one_test:
-        status_class = "success" if history[0] else "failed"
-        message = ""
-        for i in range(history_length):
-            if history[i] is None:
-                break
-            message += "✅" if history[i] else "❌"
-        return f"<td class='{status_class} hover-cell'><span class='message'>{message}</span></td>"
-    else:
-        return "<td class='notimplemented hover-cell'><span class='message'>Not implemented</span></td>"
+    for name, history in tests_history.items():
+        if key not in name:
+            continue
+        for i in range(min(history_length, len(history["status"]))):
+            ok = history["status"][i] == "success"
+            passed[i] = ok if passed[i] is None else passed[i] and ok
+            if history["status"][i] != "skipped":
+                found_at_least_one_test = True
+    if not found_at_least_one_test:
+        return None
+    return "".join("p" if ok else "f" for ok in passed if ok is not None)
 
 
-def overview_html(tests_history, last_updated):
-    out_html = load_template("overview.html")
-
-    processing_steps = {
-        "NeXus written": "ingestor|{instr}|file_found_is_not_old|manual",
-        "Scicat ingested": "ingestor|{instr}|file_found_by_scicat_is_consistent_with_manual|",
-        "NeXus file read": "{instr}_read_detector_everything",
-        "Data reduced": "{instr}|can_compute_wavelength",
-        "Reduced file read": "{instr}|read_reduced_data",
-        "Analysis performed": "{instr}|analyze_reduced_data",
+def build_overview(tests_history):
+    """Processing chain (write, ingest, read, reduce, analyse) per instrument."""
+    return {
+        "steps": list(OVERVIEW_STEPS),
+        "instruments": [
+            {
+                "name": instr,
+                "cells": [
+                    _overview_cell(tests_history, key.format(instr=instr))
+                    for key in OVERVIEW_STEPS.values()
+                ],
+            }
+            for instr in ALL_INSTRUMENTS
+        ],
     }
-
-    overview_table = (
-        '<thead><tr class="overview-table-header"><th>Instrument &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th><th>'
-        + "</th><th></th><th>".join(processing_steps)
-        + "</th></tr></thead><tbody>"
-    )
-
-    for instr in ALL_INSTRUMENTS:
-        overview_table += f"<tr><td>{instr.capitalize()}</td>"
-
-        for step_name, key in processing_steps.items():
-            overview_table += _get_overview_status(
-                tests_history, key.format(instr=instr)
-            )
-            if "Analysis" not in step_name:
-                overview_table += "<td>></td>"
-
-    overview_table += "</tbody>"
-
-    return out_html.format(last_updated=last_updated, overview_table=overview_table)
 
 
 def _make_chart_container():
@@ -606,19 +597,13 @@ def main(npipelines):
             "groups": groups_chart,
             "instruments": instruments_chart,
         },
+        overview=build_overview(tests_history),
         last_updated=last_updated,
         project_url="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-",
     )
     content = dashboard_html(data)
 
     filename = folder / "index.html"
-    with open(filename, mode="w", encoding="utf-8") as message:
-        message.write(content)
-        logging.info(f"... wrote {filename}")
-
-    # Write overview page
-    content = prettify_html(overview_html(tests_history, last_updated=last_updated))
-    filename = Path("render") / "overview.html"
     with open(filename, mode="w", encoding="utf-8") as message:
         message.write(content)
         logging.info(f"... wrote {filename}")

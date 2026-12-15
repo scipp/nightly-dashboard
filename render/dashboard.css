@@ -1,5 +1,4 @@
 :root {
-    color-scheme: light dark;
     --bg: #f4f6f8;
     --panel: #ffffff;
     --panel-2: #eef1f4;
@@ -15,17 +14,16 @@
     --skip: #f5b82e;
     --missing: #cfd6de;
 }
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #14181d;
-        --panel: #1c2229;
-        --panel-2: #262e37;
-        --text: #e6ebf0;
-        --muted: #92a1b3;
-        --border: #34404c;
-        --missing: #38434f;
-    }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #14181d;
+    --panel: #1c2229;
+    --panel-2: #262e37;
+    --text: #e6ebf0;
+    --muted: #92a1b3;
+    --border: #34404c;
+    --missing: #38434f;
 }
 
 * { box-sizing: border-box; }
@@ -63,7 +61,18 @@ a:hover { text-decoration: underline; }
     vertical-align: middle;
 }
 .topbar .sub { font-size: 12px; opacity: .9; }
-.topbar nav { display: flex; gap: 16px; }
+.topbar nav { display: flex; gap: 16px; align-items: center; }
+#theme-toggle {
+    font: inherit;
+    font-size: 12px;
+    color: #fff;
+    background: rgba(255, 255, 255, .18);
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 14px;
+    padding: 3px 12px;
+    cursor: pointer;
+}
+#theme-toggle:hover { background: rgba(255, 255, 255, .3); }
 .topbar nav a { text-decoration: underline; }
 
 main { max-width: 1700px; margin: 0 auto; padding: 18px 24px 40px; }
@@ -106,13 +115,25 @@ main { max-width: 1700px; margin: 0 auto; padding: 18px 24px 40px; }
 }
 .panel-head { padding: 10px 16px; border-bottom: 1px solid var(--border); }
 .panel-head h2 { margin: 0; font-size: 15px; }
-.side { position: sticky; top: 12px; }
+.side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+.side .panel { flex: none; }
 .chart-section { padding: 10px 16px 4px; }
 .chart-section h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.chart-box svg.totals { display: block; width: 100%; height: 110px; }
-.axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.chart-box { display: grid; grid-template-columns: 30px 1fr; gap: 6px; height: 110px; }
+.yaxis { position: relative; font-size: 11px; color: var(--muted); }
+.yaxis span { position: absolute; right: 0; transform: translateY(50%); line-height: 1; }
+.yaxis span:first-child { transform: none; }
+.yaxis span:last-child { top: 0; bottom: auto !important; transform: none; }
+.plot { position: relative; }
+.gridline { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--border); }
+.bars { position: absolute; inset: 0; display: flex; gap: 2px; align-items: stretch; }
+.bar-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column-reverse; justify-content: flex-start; }
+.bar-col:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin: 2px 0 0 36px; }
 .strip-row { display: grid; grid-template-columns: 74px 1fr 34px; align-items: center; gap: 6px; margin-bottom: 3px; font-size: 12px; }
-.strip-row svg { display: block; width: 100%; height: 14px; border-radius: 2px; }
+.strip-bars { display: flex; gap: 0; height: 14px; }
+.strip-cell { flex: 1 1 0; min-width: 0; border-radius: 1px; }
+.strip-cell:hover { opacity: .7; }
 .strip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .strip-rate { text-align: right; color: var(--muted); font-size: 11px; }
 .side .hint { padding: 0 16px 12px; }
@@ -182,15 +203,13 @@ table.grid td.active-col { background: color-mix(in srgb, var(--accent) 10%, tra
 table.grid tbody tr:hover td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
 
 /* Each cell is a segmented bar: same footprint everywhere, one segment per test */
-.boxes { display: flex; flex-wrap: wrap; gap: 2px; width: 100%; }
-.boxes.chips { gap: 6px; flex-wrap: wrap; }
+.boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(12px, 1fr)); gap: 2px; width: 100%; }
+.boxes.chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .box {
     appearance: none;
     padding: 0;
-    flex: 1 1 12px;
     min-width: 0;
-    max-width: 100%;
     height: 22px;
     border: 0;
     border-radius: 3px;
@@ -217,13 +236,14 @@ table.grid tbody tr:hover td { background: color-mix(in srgb, var(--accent) 6%, 
 .empty { padding: 24px; text-align: center; color: var(--muted); }
 
 /* Modal */
-.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; }
+.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding-top: 6vh; }
 .modal[hidden] { display: none; }
 .modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .55); }
 .modal-card {
     position: relative;
     width: min(900px, 94vw);
-    max-height: 90vh;
+    max-height: 88vh;
+    min-height: min(480px, 88vh);
     overflow: auto;
     background: var(--panel);
     border: 1px solid var(--border);
@@ -292,4 +312,24 @@ details.full pre.err { margin-top: 6px; max-height: 420px; border-left-color: va
     box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
 }
 .tooltip[hidden] { display: none; }
-.chart-box svg rect[data-tip]:hover, .strip-row svg rect[data-tip]:hover { opacity: .75; }
+
+/* Processing chain overview */
+table.overview { width: 100%; border-collapse: collapse; margin: 6px 0 2px; }
+table.overview th.step {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    height: 104px;
+    padding: 0 0 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: left;
+    white-space: nowrap;
+}
+table.overview td { padding: 2px 3px; }
+table.overview td.oname { padding-left: 16px; font-size: 12px; width: 90px; }
+.obox { height: 14px; border-radius: 3px; background: var(--c); }
+.obox.st-pass { --c: var(--pass); } .obox.st-fail { --c: var(--fail); } .obox.st-missing { --c: var(--missing); }
+.obox:hover { outline: 2px solid var(--text); outline-offset: 1px; }
+#overview .hint { padding: 4px 16px 12px; }
+

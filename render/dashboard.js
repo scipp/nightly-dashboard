@@ -127,7 +127,7 @@
             pill.append(el('b', nf ? '' : 'zero', String(nf)),
                 ` failing · ${c.pass + c.fixed} passed · ${c.skip} skipped · ${gt.length} tests`);
             head.append(pill);
-            head.onclick = () => card.classList.toggle('collapsed');
+            head.onclick = () => { card.classList.toggle('collapsed'); fitBoxes(); };
             card.append(head);
 
             const wrap = el('div', 'table-wrap');
@@ -201,6 +201,22 @@
         });
     }
 
+    // Lay each cell's boxes out on a grid in which all boxes have the same size:
+    // pick the number of rows the cell needs, then spread the boxes evenly over them.
+    const MIN_BOX = 12, BOX_GAP = 2;
+    function fitBoxes() {
+        document.querySelectorAll('.boxes:not(.chips)').forEach(b => {
+            const w = b.clientWidth;
+            if (!w) return;
+            const n = b.children.length;
+            const perRow = Math.max(1, Math.floor((w + BOX_GAP) / (MIN_BOX + BOX_GAP)));
+            const rows = Math.ceil(n / perRow);
+            b.style.gridTemplateColumns = `repeat(${Math.ceil(n / rows)}, 1fr)`;
+        });
+    }
+    let fitTimer;
+    addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitBoxes, 50); });
+
     // ---------- Filtering ----------
     function matches(t) {
         if (filter.state) {
@@ -247,42 +263,57 @@
         $('no-match').hidden = !active || any;
     }
 
-    // ---------- Charts (plain SVG, no dependencies) ----------
-    const NS = 'http://www.w3.org/2000/svg';
-    const svg = (tag, attrs, title) => {
-        const e = document.createElementNS(NS, tag);
-        Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
-        if (title) e.dataset.tip = title;
+    // ---------- Charts (plain HTML/CSS, no dependencies) ----------
+    const oldestFirst = a => a.slice().reverse();
+    const tipped = (cls, tip) => {
+        const e = el('div', cls);
+        e.dataset.tip = tip;
         return e;
     };
-    const oldestFirst = a => a.slice().reverse();
-    const BAR = 8;
 
-    // Stacked bars (failed, skipped, passed) with one bar per run.
+    // Round up to a "nice" axis maximum (1, 2, 2.5, 5 x 10^k).
+    function niceMax(v) {
+        const p = 10 ** Math.floor(Math.log10(v));
+        return [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= v);
+    }
+
+    // Stacked bars (failed, skipped, passed) with one bar per run and a labelled y axis.
     function totalsChart() {
         const g = DATA.charts.global;
         const dates = oldestFirst(g.date);
         const failed = oldestFirst(g.failed), skipped = oldestFirst(g.skipped), passed = oldestFirst(g.success);
-        const max = Math.max(...dates.map((_, i) => failed[i] + skipped[i] + passed[i]), 1);
-        const H = 100;
-        const s = svg('svg', { viewBox: `0 0 ${dates.length * BAR} ${H}`, preserveAspectRatio: 'none', class: 'totals', 'shape-rendering': 'crispEdges' });
-        dates.forEach((d, i) => {
-            // Invisible full-height column so thin bars are easy to hover.
-            s.append(svg('rect', { x: i * BAR, y: 0, width: BAR, height: H, fill: 'transparent' },
-                `${d}\n${failed[i]} failed · ${skipped[i]} skipped · ${passed[i]} passed`));
-            let y = H;
-            [[failed[i], 'var(--fail)'], [skipped[i], 'var(--skip)'], [passed[i], 'var(--pass)']].forEach(([n, color]) => {
-                const h = n / max * H;
-                y -= h;
-                if (h > 0) s.append(svg('rect', { x: i * BAR + 0.5, y, width: BAR - 1, height: h, fill: color, 'pointer-events': 'none' }));
-            });
-        });
+        const top = niceMax(Math.max(...dates.map((_, i) => failed[i] + skipped[i] + passed[i]), 1));
+
         const box = el('div', 'chart-box');
-        box.append(s);
+        const yaxis = el('div', 'yaxis');
+        const plot = el('div', 'plot');
+        [0, 0.5, 1].forEach(f => {
+            const label = el('span', '', String(Math.round(top * f)));
+            label.style.bottom = f * 100 + '%';
+            yaxis.append(label);
+            const line = el('i', 'gridline');
+            line.style.bottom = f * 100 + '%';
+            plot.append(line);
+        });
+        const bars = el('div', 'bars');
+        dates.forEach((d, i) => {
+            const col = tipped('bar-col', `${d}\n${failed[i]} failed · ${skipped[i]} skipped · ${passed[i]} passed`);
+            [[failed[i], 'var(--fail)'], [skipped[i], 'var(--skip)'], [passed[i], 'var(--pass)']].forEach(([n, color]) => {
+                if (!n) return;
+                const seg = el('div', 'seg');
+                seg.style.height = n / top * 100 + '%';
+                seg.style.background = color;
+                col.append(seg);
+            });
+            bars.append(col);
+        });
+        plot.append(bars);
+        box.append(yaxis, plot);
         const axis = el('div', 'axis');
-        axis.append(el('span', '', dates[0].slice(0, 10)), el('span', '', `max ${max} tests`), el('span', '', dates[dates.length - 1].slice(0, 10)));
-        box.append(axis);
-        return box;
+        axis.append(el('span', '', dates[0].slice(0, 10)), el('span', '', dates[dates.length - 1].slice(0, 10)));
+        const wrap = el('div');
+        wrap.append(box, axis);
+        return wrap;
     }
 
     // One strip per series: a bar per run, coloured from red to green by success rate.
@@ -300,10 +331,12 @@
             const rates = ok.map((n, i) => (n + bad[i] ? 100 * n / (n + bad[i]) : null));
             const row = el('div', 'strip-row');
             row.append(el('span', 'strip-name', name));
-            const s = svg('svg', { viewBox: `0 0 ${dates.length * BAR} 16`, preserveAspectRatio: 'none', 'shape-rendering': 'crispEdges' });
-            dates.forEach((dt, i) => s.append(svg('rect', {
-                x: i * BAR, y: 0, width: BAR, height: 16, fill: rateColor(rates[i]),
-            }, `${dt}\n${name}: ${rates[i] === null ? 'no tests' : rates[i].toFixed(1) + '% passing'}\n${ok[i]} passed · ${bad[i]} failed · ${skipped[i]} skipped`)));
+            const s = el('div', 'strip-bars');
+            dates.forEach((dt, i) => {
+                const cell = tipped('strip-cell', `${dt}\n${name}: ${rates[i] === null ? 'no tests' : rates[i].toFixed(1) + '% passing'}\n${ok[i]} passed · ${bad[i]} failed · ${skipped[i]} skipped`);
+                cell.style.background = rateColor(rates[i]);
+                s.append(cell);
+            });
             row.append(s);
             const last = rates[rates.length - 1];
             row.append(el('span', 'strip-rate', last === null ? '–' : last.toFixed(0) + '%'));
@@ -339,6 +372,40 @@
             root.append(sec);
         });
         root.append(el('div', 'hint', 'Oldest run on the left. Hover a bar for details.'));
+        setupTooltip(root);
+    }
+
+    // ---------- Processing chain overview ----------
+    function renderOverview() {
+        const { steps, instruments: rows } = DATA.overview;
+        const root = $('overview');
+        const table = el('table', 'overview');
+        const head = el('tr');
+        head.append(el('th'));
+        steps.forEach(step => head.append(el('th', 'step', step)));
+        const thead = el('thead');
+        thead.append(head);
+        table.append(thead);
+        const tbody = el('tbody');
+        rows.forEach(row => {
+            const tr = el('tr');
+            tr.append(el('td', 'oname', row.name));
+            row.cells.forEach((hist, i) => {
+                const td = el('td');
+                const state = hist === null ? 'missing' : hist[0] === 'p' ? 'pass' : 'fail';
+                const b = el('div', 'obox st-' + state);
+                b.dataset.tip = hist === null
+                    ? `${row.name} · ${steps[i]}\nNot implemented`
+                    : `${row.name} · ${steps[i]}: ${state === 'pass' ? 'passing' : 'failing'}\n` +
+                      `Last ${hist.length} runs (newest first): ` + hist.split('').map(c => c === 'p' ? '✅' : '❌').join('');
+                td.append(b);
+                tr.append(td);
+            });
+            tbody.append(tr);
+        });
+        table.append(tbody);
+        root.append(table);
+        root.append(el('div', 'hint', 'Green: all tests of the step pass. Grey: not implemented.'));
         setupTooltip(root);
     }
 
@@ -449,12 +516,28 @@
     });
     $('modal').addEventListener('click', e => { if (e.target.hasAttribute('data-close')) closeModal(); });
 
+    // ---------- Theme ----------
+    const themeBtn = $('theme-toggle');
+    const showTheme = () => {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        themeBtn.textContent = dark ? '☀ Light' : '☾ Dark';
+    };
+    themeBtn.onclick = () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
+        showTheme();
+    };
+    showTheme();
+
     // ---------- Init ----------
     $('search').addEventListener('input', e => { filter.q = e.target.value.trim().toLowerCase(); applyFilter(); });
     renderHeader();
     renderSummary();
     renderLegend();
     renderGrid();
+    fitBoxes();
+    renderOverview();
     renderCharts();
     if (location.hash && byId[decodeURIComponent(location.hash.slice(1))]) {
         openModal(decodeURIComponent(location.hash.slice(1)));
