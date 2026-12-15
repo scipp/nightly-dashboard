@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="3600">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <title>DMSC Integration Testing: nightly</title>
+    <link rel="stylesheet" href="../dashboard.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a href="../overview.html" class="logo"><img src="../ess-logo.svg" alt="ESS" height="48"></a>
+        <div class="title">
+            <h1>DMSC Integration Testing <span class="tag">nightly</span></h1>
+            <div class="sub" id="run-info"></div>
+        </div>
+        <nav>
+            <a href="../overview.html">overview</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="summary" class="cards" aria-label="Summary"></section>
+
+        <div class="layout">
+            <section class="tests">
+                <div class="toolbar">
+                    <input id="search" type="search" placeholder="Filter by test, instrument or detector…" autocomplete="off">
+                    <div class="legend" id="legend"></div>
+                </div>
+                <div id="groups"></div>
+                <p id="no-match" class="empty" hidden>No test matches the current filter.</p>
+            </section>
+            <aside class="panel side">
+                <div class="panel-head"><h2 id="history-title">History</h2></div>
+                <div id="charts"></div>
+            </aside>
+        </div>
+    </main>
+
+    <div id="modal" class="modal" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" data-close aria-label="Close">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script id="dashboard-data" type="application/json">__DATA__</script>
+    <script src="../dashboard.js"></script>
+</body>
+
+</html>
