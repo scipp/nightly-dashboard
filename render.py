@@ -1,6 +1,5 @@
 import argparse
 import hashlib
-import html
 import json
 import logging
 import os
@@ -13,7 +12,6 @@ from urllib.parse import quote
 
 import pytz
 import requests
-from bs4 import BeautifulSoup
 
 # Configure logging
 logging.basicConfig(
@@ -130,12 +128,6 @@ def load_template(name):
     return Path(__file__).resolve().parent.joinpath("templates", name).read_text()
 
 
-def prettify_html(html_string):
-    """Prettify HTML string using BeautifulSoup."""
-    soup = BeautifulSoup(html_string, "html.parser")
-    return soup.prettify(formatter="html")
-
-
 def is_error_line(line):
     return line == "E" or line.startswith("E ")
 
@@ -185,73 +177,10 @@ def split_pytest_output(text):
     return summary, text
 
 
-def test_html(test_history, test_name, last_updated):
-    out_html = load_template("test.html")
-
-    colors = {
-        "success": "var(--success-bg)",
-        "failed": "var(--failed-bg)",
-        "skipped": "var(--skipped-bg)",
-        "error": "var(--failed-bg)",
-    }
-    no_output_lines = {
-        "success": "Test passed, nothing to report",
-        "skipped": "Test skipped, nothing was run",
-        "failed": "Test failed but produced no output, see the job log",
-        "error": "Test error without output, see the job log",
-    }
-
-    test_results = ""
-    for i, (date, url, status, report, pid) in enumerate(
-        zip(
-            test_history["date"],
-            test_history["job_url"],
-            test_history["status"],
-            test_history["report"],
-            test_history["pipeline_id"],
-        )
-    ):
-        test_results += f"""<div class="tab">
-    <input type="radio" id="tab-{i + 1}" name="tab-group-1"{" checked" if i == 0 else ""}>
-    <label  style="color: {colors[status]};" for="tab-{i + 1}">{date} [<a href="https://git.esss.dk/dmsc-nightly/dmsc-nightly/-/pipelines/{pid}/builds">{pid}</a>]: {status}</label>
-    <div class="content">
-"""
-        if url is not None:
-            test_results += f"""
-        <p style="color: #8ADEFF;"><b><u><a href="{url}" style="color: #8ADEFF;">View job log here</a></u></b></p>
-        <hr>
-"""
-        # Tests without output get a one-line placeholder that matches their status
-        if not report:
-            summary, details = no_output_lines.get(status, "No output"), ""
-        else:
-            summary, details = split_pytest_output(report)
-        test_results += f"""
-        <pre class="output-summary {status}">{html.escape(summary)}</pre>
-"""
-        if details:
-            test_results += f"""
-        <details class="output-details">
-            <summary>Full output</summary>
-            <pre>{html.escape(details)}</pre>
-        </details>
-"""
-        test_results += """
-    </div>
-</div>
-"""
-
-    return out_html.format(
-        last_updated=last_updated,
-        test_results=test_results,
-        test_name=test_name,
-    )
-
-
 # Number of recent runs inspected to flag tests that just started failing / were fixed.
 RECENT_RUNS = 7
 # Longest summary / full output (in characters) embedded per failing test and run;
-# the complete output stays available on the per-test page.
+# the complete output stays available in the job log.
 MAX_SUMMARY_CHARS = 1_500
 MAX_OUTPUT_CHARS = 3_000
 STATUS_CODES = {"success": "p", "failed": "f", "error": "f", "skipped": "s"}
@@ -442,8 +371,7 @@ def main(npipelines):
 
     pipelines = get_pipelines(DMSC_NIGHTLY_PROJECT_ID, n=npipelines)
 
-    folder = Path("render") / "nightly"
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = Path("render")
 
     global_chart = _make_chart_container()
     groups_chart = {group: _make_chart_container() for group in GROUPS}
@@ -561,16 +489,6 @@ def main(npipelines):
                 tests_history[unique_name]["status"].append(test_obj.status)
                 tests_history[unique_name]["url"].append(test_obj.job_url)
                 tests_history[unique_name]["report"].append(test_obj.output)
-
-    for name, test in tests_history.items():
-        content = prettify_html(
-            test_html(test_history=test, test_name=name, last_updated=last_updated)
-        )
-
-        filename = folder / f"{name.replace('|', '_')}.html"
-        with open(filename, mode="w", encoding="utf-8") as message:
-            message.write(content)
-            logging.info(f"... wrote {filename}")
 
     # Compute percentage of success for each group
     for data in groups_chart.values():

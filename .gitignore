@@ -2,7 +2,7 @@
 .pixi
 *.egg-info
 
-render/rendered.html
+render/index.html
 
 # local API cache (render.py --cache)
 .cache/

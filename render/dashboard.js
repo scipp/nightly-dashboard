@@ -97,13 +97,12 @@
     }
 
     // ---------- Grid ----------
-    function boxFor(t, labelled) {
-        const b = el('button', 'box st-' + t.state + (labelled ? ' labelled' : ''));
+    function boxFor(t) {
+        const b = el('button', 'box st-' + t.state);
         b.dataset.id = t.id;
         const label = [t.sub || t.name, t.instrument !== 'none' ? t.instrument : null].filter(Boolean).join(' · ');
         b.title = `${label}: ${STATE_LABEL[t.state]}`;
         b.setAttribute('aria-label', b.title);
-        if (labelled) b.textContent = t.sub || '✓';
         b.onclick = () => openModal(t.id);
         return b;
     }
@@ -176,7 +175,7 @@
                         const td = el('td', 'cell span-all');
                         td.colSpan = hasInstr ? instruments.length : 1;
                         const boxes = el('div', 'boxes chips');
-                        row.list.sort((a, b) => a.sub.localeCompare(b.sub)).forEach(t => boxes.append(boxFor(t, true)));
+                        row.list.sort((a, b) => a.sub.localeCompare(b.sub)).forEach(t => boxes.append(boxFor(t)));
                         td.append(boxes);
                         tr.append(td);
                     } else {
