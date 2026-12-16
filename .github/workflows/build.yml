@@ -1,9 +1,6 @@
 name: Generate Dashboard
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "41 1 * * *"
-      timezone: "Europe/Copenhagen"
 
 jobs:
   build:
