@@ -1,3 +1,3 @@
 # nightly-dashboard
 
-https://scipp.github.io/nightly-dashboard/
+Now lives at https://git.esss.dk/pages/nightly
